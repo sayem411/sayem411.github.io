@@ -45,9 +45,9 @@
   --card-b:rgba(255,255,255,.12);
   --text:#eeeaff;
   --muted:#a7a2c8;
-  --a1:#ad8ced; 
-  --a2:#0a9de1;  
-  --a3:#f24b86;  
+  --a1:#9066ea; 
+  --a2:#52cae5;  
+  --a3:#f64848;  
   --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
 }
 @media (prefers-color-scheme:light){
@@ -136,7 +136,10 @@ nav{
   display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center;
   min-height:80vh;padding:50px 0;
 }
-.avatar-box{position:relative;width:190px;height:190px;flex:none;animation:bob 5s ease-in-out infinite}
+.avatar-box{position:relative;width:250px;height:250px;flex:none;animation:bob 5s ease-in-out infinite}
+@media(max-width:640px){
+  .avatar-box{width:280px;height:280px}
+}
 .avatar-box::before{
   content:"";position:absolute;inset:-8px;border-radius:50%;
   background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));
@@ -350,8 +353,6 @@ p{margin:0 0 14px}
   box-shadow: 0 10px 24px rgba(37, 244, 238, .35);
 }
 
-
-
 .social-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 @media(max-width:640px){
@@ -494,7 +495,7 @@ body.intro-lock{overflow:hidden}
 <header class="hero">
   <div class="avatar-box">
     <img class="avatar" src="profile.jpg" alt="Almas Sayem"
-         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%232296ee%22/%3E%3Ctext x=%2250%22 y=%2263%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EAS%3C/text%3E%3C/svg%3E'">
+         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http:www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%232296ee%22/%3E%3Ctext x=%2250%22 y=%2263%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EAS%3C/text%3E%3C/svg%3E'">
   </div>
   <div>
     <p class="hello">Hi, I'm</p>
@@ -658,9 +659,8 @@ body.intro-lock{overflow:hidden}
       <a class="linkedin" href="https://www.linkedin.com/in/almas-sayem-60059b405" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
       <a class="facebook" href="https://www.facebook.com/md.as.sayem.50" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
       <a class="youtube" href="https://www.youtube.com/@sayemsyntax" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        <a class="twitter" href="https://x.com/sayem4111" target="_blank" rel="noopener" aria-label="X" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
- <a class="tiktok" href="https://www.tiktok.com/@mdassayem2" target="_blank" rel="noopener" aria-label="tiktok" title="tiktok"><i class="fa-brands fa-tiktok"></i></a>
-        
+      <a class="twitter" href="https://x.com/sayem4111" target="_blank" rel="noopener" aria-label="X" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a class="tiktok" href="https://www.tiktok.com/@mdassayem2" target="_blank" rel="noopener" aria-label="tiktok" title="tiktok"><i class="fa-brands fa-tiktok"></i></a>
     </div>
   </div>
 </section>
