@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="PBdiVlolFpTt3nG5HzRkujtRCpLyXMM6aBvB8E4lQsc" />
+<title>Almas Sayem | Portfolio</title>
+<meta name="description" content="Almas Sayem (Md As Sayem), Software Engineering student at Daffodil International University. Python, C, Java, MySQL and web development projects, including JibonSetu, a blood donation platform.">
+<link rel="canonical" href="https://sayem411.github.io/">
+<meta property="og:title" content="Almas Sayem | Portfolio">
+<meta property="og:description" content="Software Engineering student at Daffodil International University. Explore JibonSetu and other software projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sayem411.github.io/">
+
+<link rel="icon" type="image/jpg" sizes="192x192" href="/profile1.jpg">
+<link rel="apple-touch-icon" href="/profile1.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Almas Sayem",
+  "alternateName": "Md As Sayem",
+  "url": "https://sayem411.github.io/",
+  "image": "https://sayem411.github.io/profile.jpg",
+  "jobTitle": "Software Engineering Student",
+  "worksFor": { "@type": "EducationalOrganization", "name": "Daffodil International University" },
+  "alumniOf": { "@type": "EducationalOrganization", "name": "Daffodil International University" },
+  "sameAs": [
+    "https://github.com/sayem411",
+    "https://www.linkedin.com/in/md-as-sayem-60059b405/",
+    "https://www.facebook.com/md.as.sayem.50",
+    "https://www.instagram.com/mdassayem/",
+    "https://www.youtube.com/@sayemsyntax",
+    "https://www.x.com/sayem4111",
+    "https://www.tiktok.com/@mdassayem2"
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --bg:#0b0a1a;
+  --bg2:#12102a;
+  --card:rgba(255,255,255,.05);
+  --card-b:rgba(255,255,255,.12);
+  --text:#eeeaff;
+  --muted:#a7a2c8;
+  --a1:#9066ea; 
+  --a2:#52cae5;  
+  --a3:#f64848;  
+  --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f6f4ff;--bg2:#ffffff;
+    --card:rgba(255,255,255,.75);--card-b:rgba(90,70,160,.18);
+    --text:#1c1838;--muted:#5d5880;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+}
+a{color:var(--a2);text-decoration:none}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:50}
+
+/* animated background blobs */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--a1);top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:var(--a2);top:35%;right:-120px;animation-delay:-6s}
+.b3{width:340px;height:340px;background:var(--a3);bottom:-120px;left:25%;animation-delay:-12s}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(60px,40px) scale(1.15)}
+  66%{transform:translate(-40px,70px) scale(.9)}
+}
+
+/* nav: hamburger + dropdown */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 70%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--card-b);
+}
+.nav-inner{
+  max-width:960px;margin:0 auto;padding:10px 20px;
+  display:flex;justify-content:flex-end;position:relative;
+}
+.menu-btn{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  width:46px;height:46px;padding:0;border-radius:14px;cursor:pointer;
+  background:var(--card);border:1px solid var(--card-b);color:var(--text);
+  transition:background .25s,border-color .25s,transform .2s;
+}
+.menu-btn:hover{border-color:var(--a1);transform:translateY(-2px)}
+.menu-btn:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+.menu-btn span{
+  display:block;width:22px;height:2.5px;border-radius:2px;background:var(--text);
+  transition:transform .3s ease,opacity .2s ease,background .25s;
+}
+.menu-btn[aria-expanded="true"]{background:var(--grad);border-color:transparent}
+.menu-btn[aria-expanded="true"] span{background:#fff}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+.menu{
+  position:absolute;top:calc(100% + 8px);right:20px;min-width:210px;
+  display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:18px;
+  background:var(--bg2);border:1px solid var(--card-b);
+  box-shadow:0 18px 45px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);transform-origin:top right;
+  transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s;
+}
+.menu.open{
+  opacity:1;visibility:visible;transform:none;
+  transition:opacity .22s ease,transform .22s ease,visibility 0s;
+}
+.menu a{
+  display:block;color:var(--text);font-size:15px;font-weight:600;
+  padding:11px 16px;border-radius:12px;transition:background .2s,color .2s,transform .2s;
+}
+.menu a:hover,.menu a:focus-visible{color:#fff;background:var(--grad);transform:translateX(-3px);outline:none}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{
+  display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center;
+  min-height:80vh;padding:50px 0;
+}
+.avatar-box{position:relative;width:250px;height:250px;flex:none;animation:bob 5s ease-in-out infinite}
+@media(max-width:640px){
+  .avatar-box{width:280px;height:280px}
+}
+.avatar-box::before{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));
+  animation:spin 6s linear infinite;
+}
+.avatar-box::after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));
+  filter:blur(22px);opacity:.6;animation:spin 6s linear infinite;z-index:-1;
+}
+.avatar{
+  position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 28%;
+  border:5px solid var(--bg);display:block;background:var(--bg2);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.hello{color:var(--a2);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:0}
+h1{
+  margin:6px 0 8px;font-size:clamp(38px,8vw,64px);line-height:1.05;letter-spacing:-1px;
+  background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+.tag{font-size:19px;color:var(--muted);margin:0 0 22px;min-height:1.8em}
+.typed::after{content:"|";margin-left:2px;color:var(--a3);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;margin:0 10px 10px 0;
+  background:var(--grad);color:#fff;transition:.25s;box-shadow:0 10px 30px rgba(34,150,238,.4);
+}
+.btn.alt{background:transparent;color:var(--text);border:2px solid var(--a1);box-shadow:none}
+.btn:hover{transform:translateY(-4px) scale(1.04);text-decoration:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:10px 0 0}
+.stat{
+  text-align:center;padding:22px 10px;border-radius:18px;
+  background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(10px);
+}
+.stat b{display:block;font-size:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{color:var(--muted);font-size:13px}
+
+/* sections */
+section{padding:60px 0 8px}
+h2{margin:0 0 26px;font-size:30px;position:relative;display:inline-block}
+h2::after{
+  content:"";position:absolute;left:0;bottom:-8px;height:4px;width:60%;border-radius:4px;background:var(--grad);
+  transform-origin:left;animation:grow 1.2s ease both;
+}
+@keyframes grow{from{transform:scaleX(0)}}
+p{margin:0 0 14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{
+  position:relative;padding:24px;border-radius:20px;overflow:hidden;
+  background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(12px);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+  transform-style:preserve-3d;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad);
+}
+.card::after{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);
+  transition:left .7s;
+}
+.card:hover{box-shadow:0 20px 45px rgba(34,150,238,.3);border-color:var(--a1)}
+.card:hover::after{left:140%}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.meta{
+  display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;
+  color:#fff;background:var(--grad);padding:3px 12px;border-radius:999px;margin-bottom:12px;
+}
+
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{
+  padding:9px 20px;border-radius:999px;font-size:14px;font-weight:500;
+  background:var(--card);border:1.5px solid var(--card-b);transition:.25s;cursor:default;
+}
+.skill-group{margin-bottom:24px}
+.skill-group h3{margin:0 0 12px;font-size:16px;color:var(--muted);font-weight:650}
+.chip:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-5px) rotate(-2deg)}
+
+/* Contact form - matched to the portfolio theme */
+.contact-panel{
+  position:relative;isolation:isolate;overflow:hidden;
+  max-width:540px;margin:0 auto;padding:24px clamp(18px,3vw,26px);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),var(--bg2);
+  border:1px solid var(--card-b);
+  box-shadow:0 18px 48px rgba(0,0,0,.22),0 0 30px rgba(92,233,246,.06);
+  color:var(--text);
+}
+.contact-panel::before{
+  content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:3px;
+  background:var(--grad);
+}
+.contact-kicker{
+  margin:0;color:var(--muted);font-size:clamp(15px,2.3vw,21px);
+  letter-spacing:1px;text-transform:uppercase
+}
+.contact-title{
+  margin:4px 0 18px;font-size:clamp(40px,5.8vw,58px);
+  line-height:1.08;letter-spacing:-2.5px;color:var(--text)
+}
+.contact-title::after{display:none}
+.contact-form{display:grid;gap:13px}
+.form-field{display:grid;gap:6px}
+.form-field label{font-size:15px;font-weight:650;color:var(--text)}
+.form-field input,.form-field textarea{
+  width:100%;border:1px solid var(--card-b);outline:none;border-radius:13px;
+  background:var(--card);color:var(--text);padding:12px 15px;
+  font:600 14px/1.5 system-ui,sans-serif;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.form-field input{min-height:46px}
+.form-field textarea{min-height:110px;resize:vertical}
+.form-field input::placeholder,.form-field textarea::placeholder{color:var(--muted);opacity:1}
+.form-field input:focus,.form-field textarea:focus{
+  border-color:var(--a1);background:color-mix(in srgb,var(--card) 78%,var(--a1));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 16%,transparent)
+}
+.send-btn{
+  justify-self:start;min-width:104px;border:0;border-radius:13px;padding:10px 22px;
+  background:var(--grad);background-size:180% auto;color:#fff;
+  font-size:17px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 18px rgba(34,150,238,.18);
+  transition:transform .2s,background-position .25s,box-shadow .2s;
+}
+.send-btn:hover{
+  transform:translateY(-3px);background-position:right center;
+  box-shadow:0 11px 24px rgba(34,150,238,.25)
+}
+.send-btn:focus-visible{outline:3px solid var(--a1);outline-offset:4px}
+.form-note{min-height:1.5em;color:var(--muted);font-size:14px;margin:0}
+
+/* Social icons */
+.social-links{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;
+  justify-content:flex-start;align-items:center
+}
+.social-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:64px;height:64px;flex:0 0 64px;border-radius:50%;
+  background:var(--card);border:1px solid var(--card-b);
+  color:var(--text);font-size:29px;line-height:1;text-decoration:none;
+  transition:transform .25s,background .25s,color .25s,box-shadow .25s,border-color .25s;
+}
+.social-links a:hover{
+  background:var(--grad);border-color:transparent;color:#fff;
+  transform:translateY(-5px) scale(1.06);box-shadow:0 10px 24px rgba(34,150,238,.2)
+}
+
+/* Official brand colours on hover, keyboard focus, and click */
+.social-links a.phone:hover,
+.social-links a.phone:focus-visible,
+.social-links a.phone:active{
+  background:#25D366;border-color:#25D366;color:#fff;
+  box-shadow:0 10px 24px rgba(37,211,102,.30)
+}
+.social-links a.email:hover,
+.social-links a.email:focus-visible,
+.social-links a.email:active{
+  background:#EA4335;border-color:#EA4335;color:#fff;
+  box-shadow:0 10px 24px rgba(234,67,53,.28)
+}
+.social-links a.github:hover,
+.social-links a.github:focus-visible,
+.social-links a.github:active{
+  background:#181717;border-color:#181717;color:#fff;
+  box-shadow:0 10px 24px rgba(24,23,23,.30)
+}
+.social-links a.linkedin:hover,
+.social-links a.linkedin:focus-visible,
+.social-links a.linkedin:active{
+  background:#0A66C2;border-color:#0A66C2;color:#fff;
+  box-shadow:0 10px 24px rgba(10,102,194,.30)
+}
+.social-links a.facebook:hover,
+.social-links a.facebook:focus-visible,
+.social-links a.facebook:active{
+  background:#1877F2;border-color:#1877F2;color:#fff;
+  box-shadow:0 10px 24px rgba(24,119,242,.30)
+}
+.social-links a.youtube:hover,
+.social-links a.youtube:focus-visible,
+.social-links a.youtube:active{
+  background:#FF0000;border-color:#FF0000;color:#fff;
+  box-shadow:0 10px 24px rgba(255,0,0,.30)
+}
+.social-links a.twitter:hover,
+.social-links a.twitter:focus-visible,
+.social-links a.twitter:active {
+  background: #000000;
+  border-color: #000000;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .30);
+}
+
+.social-links a.tiktok:hover,
+.social-links a.tiktok:focus-visible,
+.social-links a.tiktok:active {
+  background: #0e0e0e;
+  border-color: #0d0d0d;
+  color: #f40404;
+  box-shadow: 0 10px 24px rgba(37, 244, 238, .35);
+}
+
+.social-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+@media(max-width:640px){
+  .contact-panel{padding:20px 14px;border-radius:18px}
+  .contact-title{margin-bottom:16px;letter-spacing:-2px}
+  .form-field input{min-height:58px}
+  .form-field textarea{min-height:105px}
+  .social-links{gap:13px}
+  .social-links a{width:58px;height:58px;flex-basis:58px;font-size:26px}
+}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:44px 0 34px}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+.grid .reveal:nth-child(2){transition-delay:.12s}
+.grid .reveal:nth-child(3){transition-delay:.24s}
+
+@media (max-width:640px){.hero{text-align:center;min-height:auto}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* featured project */
+.featured-project{border-color:color-mix(in srgb,var(--a1) 55%,var(--card-b));background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 10%,var(--card)),color-mix(in srgb,var(--a2) 8%,var(--card)));grid-column:1/-1}
+.featured-project .project-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.featured-project .project-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.featured-project .project-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--card-b);border-radius:999px;color:var(--text);font-weight:650;transition:.2s}
+.featured-project .project-links a.primary{background:var(--grad);border-color:transparent;color:#fff}
+.featured-project .project-links a:hover{transform:translateY(-3px);border-color:var(--a1)}
+.project-stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.project-stack span{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);color:var(--muted)}
+
+
+/* JibonSetu showcase */
+.sc-title{margin:26px 0 12px;font-size:17px;color:var(--text)}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.steps{display:grid;gap:8px}
+.step{
+  display:grid;grid-template-columns:32px 1fr;gap:2px 12px;align-items:center;text-align:left;
+  font:inherit;color:var(--text);cursor:pointer;padding:12px 16px;border-radius:14px;
+  background:var(--card);border:1px solid var(--card-b);transition:border-color .2s,background .2s;
+}
+.step:hover{border-color:var(--a1)}
+.step:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+.step .n{
+  grid-row:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:14px;border:1.5px solid var(--card-b);color:var(--muted);
+}
+.step .t{font-weight:700;font-size:16px;line-height:1.3}
+.step .sd{grid-column:2;display:none;color:var(--muted);font-size:14px;line-height:1.55;margin-top:4px}
+.step[aria-selected="true"]{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 12%,var(--card))}
+.step[aria-selected="true"] .n{background:var(--grad);border-color:transparent;color:#fff}
+.step[aria-selected="true"] .sd{display:block}
+
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pframe{
+  position:relative;width:270px;aspect-ratio:9/18.5;border-radius:34px;overflow:hidden;
+  border:8px solid #1b1f2a;background:#0f1218;
+  box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);
+}
+.pframe[hidden]{display:none}
+.pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:2;background:#fff}
+
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.feat{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--card-b)}
+.feat i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:15px}
+.feat b{display:block;font-size:15px;color:var(--text)}
+.feat span{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
+
+@media(max-width:760px){
+  .showcase{grid-template-columns:1fr}
+  .phone-wrap{order:-1}
+}
+
+/* welcome intro */
+body.intro-lock{overflow:hidden}
+#intro{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:20px;text-align:center;cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg));
+  transition:transform .9s cubic-bezier(.77,0,.18,1),opacity .9s ease;
+}
+#intro.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.intro-sub{
+  margin:0;color:var(--muted);font-size:clamp(14px,3.5vw,20px);
+  letter-spacing:6px;text-transform:uppercase;
+  opacity:0;animation:introFade .8s .2s ease forwards;
+}
+.intro-title{
+  margin:0;font-size:clamp(34px,9vw,72px);line-height:1.1;font-weight:800;letter-spacing:-1px;
+}
+.intro-title .ch{
+  display:inline-block;opacity:0;transform:translateY(40px) scale(.6) rotate(8deg);
+  animation:letterIn .6s cubic-bezier(.2,.9,.3,1.4) forwards;
+}
+.intro-title .sp{display:inline-block;width:.3em}
+.intro-bar{
+  width:min(260px,60vw);height:4px;border-radius:4px;margin-top:22px;
+  background:var(--card-b);overflow:hidden;
+}
+.intro-bar i{display:block;height:100%;width:0;background:var(--grad);animation:introLoad 3s .3s ease forwards}
+.intro-skip{margin:6px 0 0;font-size:12px;color:var(--muted);opacity:.7}
+@keyframes letterIn{to{opacity:1;transform:none}}
+@keyframes introFade{to{opacity:1}}
+@keyframes introLoad{to{width:100%}}
+</style>
+</head>
+
+<body>
+<div id="intro" aria-label="Welcome">
+  <p class="intro-sub">Welcome to</p>
+  <div class="intro-title" id="intro-title" role="heading" aria-level="2" aria-label="Sayem's Portfolio"></div>
+  <div class="intro-bar"><i></i></div>
+  <p class="intro-skip">Tap to skip</p>
+</div>
+<noscript><style>#intro{display:none}body.intro-lock{overflow:auto}</style></noscript>
+
+<div id="progress"></div>
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<nav>
+  <div class="nav-inner">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <div class="avatar-box">
+    <img class="avatar" src="profile.jpg" alt="Almas Sayem"
+         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%232296ee%22/%3E%3Ctext x=%2250%22 y=%2263%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EAS%3C/text%3E%3C/svg%3E'">
+  </div>
+  <div>
+    <p class="hello">Hi, I'm</p>
+    <h1>Almas Sayem</h1>
+    <p class="tag"><span id="typed" class="typed"></span></p>
+    <a class="btn" href="#projects">View Projects</a><a class="btn alt" href="#contact">Contact Me</a>
+  </div>
+</header>
+
+<div class="stats reveal">
+  <div class="stat"><b data-count="4" data-dec="2">0</b><span>Last semester CGPA (out of 4.00)</span></div>
+  <div class="stat"><b data-count="5" data-dec="0">0</b><span>Projects built</span></div>
+</div>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <p>I am Almas Sayem, a Software Engineering student at Daffodil International University, currently in my 4th semester. I earned a perfect 4.00 CGPA last semester, and I have a strong academic record from SSC (GPA 5.00) and HSC (GPA 4.92).</p>
+  <p>I work with Python, C, Java and MySQL, and I am learning web development with HTML, CSS and JavaScript. I enjoy Data Structures and Algorithms, and I like turning ideas into small working programs such as a fuel management system, a student portal, an array data manager and MediTrack, a pharmacy inventory system.</p>
+  <p>I am also developing JibonSetu, a blood donation platform designed to connect blood donors with people who need blood. The project uses Firebase Authentication and Cloud Firestore, with features for donor registration, donor search and blood-request management.</p>
+  <p>Beyond coding, I enjoy creative work. I edit videos with CapCut and Canva, edit photos with Adobe Lightroom, PicsArt and Snapseed, and use Microsoft Office for documents and presentations.</p>
+  <p>I am always eager to learn new technologies, improve my problem solving and grow into a skilled software engineer.</p>
+</section>
+
+<section id="education">
+  <h2 class="reveal">Education</h2>
+  <div class="grid">
+    <div class="card reveal"><div class="meta">Present, Fall 2026</div><h3>B.Sc. in Software Engineering</h3><p>Daffodil International University<br>Currently in 4th semester<br>Previous semester result: 4.00 / 4.00</p></div>
+    <div class="card reveal"><div class="meta">Higher Secondary Certificate (HSC)</div><h3>Shaheed Police Smrity College, Dhaka</h3><p>GPA: 4.92 / 5.00</p></div>
+    <div class="card reveal"><div class="meta">Secondary School Certificate (SSC)</div><h3>Mohammadpur Janata High School</h3><p>GPA: 5.00 / 5.00</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="reveal">Skills</h2>
+  <div class="skill-group reveal">
+    <h3>Programming &amp; Development</h3>
+    <div class="chips">
+      <span class="chip">Web Development (HTML, CSS, JavaScript)</span>
+      <span class="chip">C Programming</span>
+      <span class="chip">Python</span>
+      <span class="chip">Java</span>
+      <span class="chip">MySQL (Query Language)</span>
+      <span class="chip">Data Structure &amp; Algorithm</span>
+    </div>
+  </div>
+  <div class="skill-group reveal">
+    <h3>Office</h3>
+    <div class="chips">
+      <span class="chip">Microsoft Office (Word,Excel,Powerpoint)</span>
+    </div>
+  </div>
+  <div class="skill-group reveal">
+    <h3>Video Editing &amp; Design</h3>
+    <div class="chips">
+      <span class="chip">CapCut</span>
+      <span class="chip">Canva</span>
+    </div>
+  </div>
+  <div class="skill-group reveal">
+    <h3>Photo Editing</h3>
+    <div class="chips">
+      <span class="chip">Adobe Lightroom</span>
+      <span class="chip">PicsArt</span>
+      <span class="chip">Snapseed</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="reveal">Projects</h2>
+  <div class="grid">
+    <div class="card reveal featured-project" id="jibonsetu">
+      <div class="project-top">
+        <div class="meta">Featured Project · Web Application</div>
+        <span class="meta">In Development</span>
+      </div>
+      <h3><i class="fa-solid fa-droplet" aria-hidden="true"></i> JibonSetu — Blood Donation Platform</h3>
+      <p>When someone needs blood, the hardest part is finding a willing donor quickly. JibonSetu lets people search donors by blood group, district and upazila, call or message donors who allow it, and post blood requests that donors can accept. Patient details stay private, and a donation counts only when the requester confirms it. The app works in Bangla and English, in light and dark mode.</p>
+
+      <h4 class="sc-title">App tour</h4>
+      <div class="showcase">
+        <div class="steps" role="tablist" aria-label="JibonSetu app tour" aria-orientation="vertical">
+          <button class="step" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true" type="button"><span class="n">1</span><span class="t">Log in</span><span class="sd">Secure email and password login. The header shows the Firebase connection status, and one tap switches the app between English and Bangla.</span></button>
+          <button class="step" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1" type="button"><span class="n">2</span><span class="t">Create an account</span><span class="sd">One account works for both donors and people who need blood. After sign-up the app sends a verification email and works with verified accounts.</span></button>
+          <button class="step" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1" type="button"><span class="n">3</span><span class="t">Home</span><span class="sd">Two main actions up front: find a blood donor or open your donor dashboard. Tap a blood group to search straight away. Signed-in users also get a notification bell.</span></button>
+          <button class="step" role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1" type="button"><span class="n">4</span><span class="t">Live statistics and emergencies</span><span class="sd">Live counts of registered donors, available donors, blood requests and successful donations. Emergency requests come first, and an empty state invites you to create one.</span></button>
+          <button class="step" role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1" type="button"><span class="n">5</span><span class="t">Browse donors</span><span class="sd">Each card shows blood group, location, availability and donation count. Donors who allow contact get Call and WhatsApp buttons. An unavailable donor shows when they can donate again, with a note that it is not medical clearance.</span></button>
+        </div>
+        <div class="phone-wrap">
+          <div class="panels">
+            <div class="pframe" role="tabpanel" id="sp-1" aria-labelledby="st-1"><img src="1-login.jpg" alt="JibonSetu login screen with email and password fields" width="720" height="1432"></div>
+            <div class="pframe" role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden><img src="2-signup.jpg" alt="JibonSetu sign-up screen with name, email and password" width="720" height="1432" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden><img src="3-home.jpg" alt="JibonSetu home screen with blood group buttons" width="720" height="1432" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="sp-4" aria-labelledby="st-4" hidden><img src="4-stats.jpg" alt="JibonSetu live statistics and emergency requests section" width="720" height="1432" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="sp-5" aria-labelledby="st-5" hidden><img src="5-donors.jpg" alt="JibonSetu donor cards with availability and contact buttons" width="720" height="1432" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="sc-title">What is inside</h4>
+      <div class="feat-grid">
+        <div class="feat"><i class="fa-solid fa-user-lock" aria-hidden="true"></i><div><b>Privacy by design</b><span>Donors choose to be listed and decide who can contact them: everyone, or only people whose request they accepted.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div><b>Emergency priority</b><span>Requests are marked Normal, Urgent or Emergency, and urgent ones appear first on the home screen.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-bell" aria-hidden="true"></i><div><b>Notifications</b><span>An in-app inbox shows new responses and request progress.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><b>Admin dashboard</b><span>Admins manage users, donors and requests, review reports and flags, verify donations, and see an action history.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-language" aria-hidden="true"></i><div><b>Bangla and English</b><span>One tap switches the whole interface. Light and dark modes follow the device setting.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><div><b>Safety reminders</b><span>The app warns users never to pay for blood and to meet in public places like hospitals.</span></div></div>
+      </div>
+
+      <div class="project-stack">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase Authentication</span><span>Cloud Firestore</span><span>Firestore Security Rules</span><span>Firebase Storage</span><span>Firebase Hosting</span>
+      </div>
+      <div class="project-links">
+        <a class="primary" href="https://jibonsetu-411.web.app/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+      </div>
+    </div>
+
+    <div class="card reveal"><div class="meta">Python</div><h3>Fuel Management System</h3><p>A menu-driven console program for Oil, Diesel and Kerosene. It calculates how many litres a customer gets for a given amount of money (minimum 100 TK) and the total price for a given number of litres. Built with functions, loops and input validation.</p></div>
+    <div class="card reveal"><div class="meta">Java</div><h3>Student Management System</h3><p>A student portal that takes a course's attendance, three quizzes, presentation, assignment, mid and final marks. It validates every input, calculates attendance and quiz marks, then gives the total, letter grade and grade point in a result table.</p></div>
+    <div class="card reveal"><div class="meta">C Programming</div><h3>Array Data Management</h3><p>A menu-driven C program that manages up to 100 integers in an array. It can add, insert at any index, edit, delete, display and clear data, with checks for invalid indexes and for empty or full arrays.</p></div>
+    <div class="card reveal"><div class="meta">C Programming</div><h3>MediTrack: Pharmacy Inventory System</h3><p>A console-based pharmaceutical inventory system with separate admin and customer panels. Admins can add, update, delete and search medicines, view sales history and get low stock alerts. Customers can browse medicines, build a cart and check out with 5% tax and change calculation. All data is saved in text files, so it stays after the program closes.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact-panel">
+    <p class="contact-kicker">Get in touch</p>
+    <h2 class="contact-title">Contact.</h2>
+
+    <form class="contact-form" action="https://formsubmit.co/mdassayem0@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from your portfolio website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://sayem411.github.io/?sent=true#contact">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="form-field">
+        <label for="visitor-name">Your Name</label>
+        <input id="visitor-name" type="text" name="name" placeholder="What's your good name?" required maxlength="100" autocomplete="name">
+      </div>
+
+      <div class="form-field">
+        <label for="visitor-email">Your email</label>
+        <input id="visitor-email" type="email" name="email" placeholder="What's your email address?" required maxlength="254" autocomplete="email">
+      </div>
+
+      <div class="form-field">
+        <label for="visitor-message">Your Message</label>
+        <textarea id="visitor-message" name="message" placeholder="What you want to say?" required maxlength="5000"></textarea>
+      </div>
+
+      <button class="send-btn" type="submit">Send</button>
+      <p class="form-note" id="contact-status" aria-live="polite"></p>
+    </form>
+
+    <div class="social-links">
+      <a class="phone" href="tel:+8801619031184" aria-label="Phone" title="+880 1619-031184"><i class="fa-solid fa-phone"></i></a>
+      <a class="email" href="mailto:mdassayem0@gmail.com" aria-label="Email" title="mdassayem0@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+      <a class="github" href="https://github.com/sayem411" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a class="linkedin" href="https://www.linkedin.com/in/almas-sayem-60059b405" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a class="facebook" href="https://www.facebook.com/md.as.sayem.50" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a class="youtube" href="https://www.youtube.com/@sayemsyntax" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a class="twitter" href="https://x.com/sayem4111" target="_blank" rel="noopener" aria-label="X" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a class="tiktok" href="https://www.tiktok.com/@mdassayem2" target="_blank" rel="noopener" aria-label="tiktok" title="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>&copy; 2026 Developed By Sayem</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // welcome intro
+  var intro = document.getElementById('intro');
+  var skipIntro = reduce || new URLSearchParams(location.search).get('sent') === 'true';
+  if (skipIntro) {
+    intro.remove();
+  } else {
+    document.body.classList.add('intro-lock');
+    var titleEl = document.getElementById('intro-title');
+    var text = "Sayem's Portfolio";
+    for (var i = 0; i < text.length; i++) {
+      var s = document.createElement('span');
+      if (text[i] === ' ') { s.className = 'sp'; }
+      else {
+        s.className = 'ch';
+        s.textContent = text[i];
+        s.style.animationDelay = (0.5 + i * 0.07) + 's';
+        s.style.color = 'hsl(' + (265 + i * 5) + ',85%,68%)';
+      }
+      titleEl.appendChild(s);
+    }
+    var done = false;
+    function closeIntro(){
+      if (done) return; done = true;
+      intro.classList.add('hide');
+      document.body.classList.remove('intro-lock');
+      setTimeout(function(){ intro.remove(); }, 1000);
+    }
+    setTimeout(closeIntro, 3600);
+    intro.addEventListener('click', closeIntro);
+    document.addEventListener('keydown', closeIntro, {once:true});
+  }
+
+
+  // JibonSetu app tour tabs
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.step'));
+    var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+    function select(i, focus){
+      tabs.forEach(function(t, k){
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(i); });
+      t.addEventListener('keydown', function(e){
+        var n = tabs.length, k = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') k = (i + 1) % n;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') k = (i - 1 + n) % n;
+        else if (e.key === 'Home') k = 0;
+        else if (e.key === 'End') k = n - 1;
+        if (k !== null) { e.preventDefault(); select(k, true); }
+      });
+    });
+  })();
+
+  // hamburger dropdown menu
+  var menuBtn = document.getElementById('menu-btn');
+  var menu = document.getElementById('menu');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setMenu(!menu.classList.contains('open'));
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('click', function(e){
+    if (!menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+
+  // scroll progress bar
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // typing effect
+  var el = document.getElementById('typed');
+  var words = ['SWE Student at Daffodil International University','Python • C • Java • MySQL','Problem Solver & Learner','Building JibonSetu — a Blood Donation Platform'];
+  if (reduce) { el.textContent = words[0]; }
+  else {
+    var w = 0, c = 0, del = false;
+    (function tick(){
+      var word = words[w];
+      el.textContent = word.slice(0, c);
+      if (!del && c < word.length) { c++; setTimeout(tick, 60); }
+      else if (!del) { del = true; setTimeout(tick, 1600); }
+      else if (c > 0) { c--; setTimeout(tick, 30); }
+      else { del = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
+    })();
+  }
+
+  // count-up numbers
+  function countUp(n){
+    var target = parseFloat(n.dataset.count), dec = parseInt(n.dataset.dec || 0, 10);
+    if (reduce) { n.textContent = target.toFixed(dec); return; }
+    var start = null, dur = 1600;
+    (function step(t){
+      if (!start) start = t;
+      var k = Math.min((t - start) / dur, 1);
+      n.textContent = (target * (1 - Math.pow(1 - k, 3))).toFixed(dec);
+      if (k < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  // scroll reveal
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('show');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
+
+  // 3D tilt on cards (desktop pointer only)
+  if (!reduce && window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.card:not(.featured-project)').forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = 'perspective(700px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 8) + 'deg) translateY(-6px)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+  }
+
+  // contact form success message
+  if (new URLSearchParams(location.search).get('sent') === 'true') {
+    var note = document.getElementById('contact-status');
+    if (note) note.textContent = 'Thanks! Your message has been sent.';
+  }
+})();
+</script>
+</body>
+</html>
