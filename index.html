@@ -219,6 +219,7 @@ button{font-family:inherit}
 }
 .cta:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.25)}
 .cta:hover .arr{transform:rotate(-45deg)}
+.cta.cv:hover .arr{transform:translateY(2px)}
 .link-quiet{font-size:14px;font-weight:600;position:relative;padding:4px 0}
 .link-quiet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .3s}
 .link-quiet:hover::after{transform:scaleX(1)}
@@ -256,7 +257,7 @@ button{font-family:inherit}
 /* ---------- doors ---------- */
 .doors-head{max-width:720px;margin-bottom:clamp(36px,6vw,72px)}
 .doors-head p{color:var(--ink2);font-size:17px}
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
 .door-card{display:flex;flex-direction:column;gap:22px}
 .door{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;position:relative;text-align:left}
 .door-frame{
@@ -394,6 +395,26 @@ button{font-family:inherit}
 }
 .chip:hover{background:var(--pill);color:var(--pill-ink);border-color:var(--pill);transform:translateY(-4px) rotate(-1.5deg)}
 
+/* ---------- CV viewer ---------- */
+.cv-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center}
+.cv-lead{color:var(--ink2);font-size:17px;max-width:420px}
+.cv-actions{display:flex;align-items:center;gap:clamp(16px,3vw,28px);flex-wrap:wrap;margin-top:30px}
+.cv-facts{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:9px}
+.cv-facts li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink2)}
+.cv-facts li i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:var(--ink);color:var(--bg);font-size:8px}
+.cv-paper{
+  position:relative;display:block;justify-self:center;width:min(100%,560px);border-radius:6px;overflow:hidden;background:#fff;
+  box-shadow:0 2px 0 rgba(0,0,0,.05),0 40px 70px -28px rgba(0,0,0,.55);transition:transform .35s ease,box-shadow .35s ease;
+}
+.cv-paper img{display:block;width:100%;height:auto}
+.cv-paper::after{
+  content:"Click to open full CV";position:absolute;left:50%;bottom:16px;transform:translate(-50%,10px);opacity:0;
+  padding:9px 16px;border-radius:999px;background:#14120e;color:#f5f1e9;font:600 12px/1 var(--font);white-space:nowrap;
+  box-shadow:0 8px 18px rgba(0,0,0,.4);transition:opacity .25s,transform .25s;pointer-events:none;
+}
+.cv-paper:hover{transform:translateY(-6px) rotate(-.4deg)}
+.cv-paper:hover::after,.cv-paper:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+
 /* ---------- my story ---------- */
 .story{position:relative;height:400svh}
 .story-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding-top:var(--nav-h)}
@@ -503,7 +524,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .portrait{justify-self:center;width:min(78%,340px)}
   .hero-foot span:nth-child(2){display:none}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-grid,.contact-grid,.cv-grid{grid-template-columns:1fr}
   .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proj{grid-template-columns:1fr}
   .showcase{grid-template-columns:1fr}
@@ -546,6 +567,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#cv">CV</a>
       <a href="#story">My story</a>
       <a href="#contact">Contact</a>
     </div>
@@ -566,7 +588,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
 <header class="hero" id="home">
   <div class="inner hero-grid">
     <div>
-    
+
 <p class="eyebrow">Aspiring Software Engineer</p>
 
 <h1>Hi,</h1>
@@ -583,6 +605,8 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       <div class="cta-row">
         <a class="cta" href="#contact">Let's talk <span class="arr"><i class="fa-solid fa-arrow-right"></i></span></a>
         <a class="link-quiet" href="#projects">See my work</a>
+        <!-- CV download -->
+        <a class="link-quiet" href="Almas-Sayem-CV.pdf" download="Almas-Sayem-CV.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true" style="margin-right:6px"></i>Download CV</a>
       </div>
     </div>
 
@@ -611,14 +635,14 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       </div>
       <div class="about-text">
         <p>I am Almas Sayem, a Software Engineering student at Daffodil International University, currently in my 4th semester.</p>
-        <p>I work with Python, C, Java and MySQL, and I am learning web development with HTML, CSS and JavaScript. I enjoy Data Structures and Algorithms, and I like turning ideas into small working programs such as a fuel management system, a student portal, an array data manager and MediTrack, a pharmacy inventory system.</p>
+        <p>I work with Python, C, Java and MySQL, and I am learning web development with HTML, CSS and JavaScript. I enjoy Data Structures and Algorithms, and I like turning ideas into small working programs such as a fuel management system, an array data manager and MediTrack, a pharmacy inventory system.</p>
         <p>I am also developing JibonSetu, a blood donation platform designed to connect blood donors with people who need blood. The project uses Firebase Authentication and Cloud Firestore, with features for donor registration, donor search and blood-request management.</p>
         <p>Beyond coding, I enjoy creative work. I edit videos with CapCut and Canva, edit photos with Adobe Lightroom, PicsArt and Snapseed, and use Microsoft Office for documents and presentations.</p>
         <p>I am always eager to learn new technologies, improve my problem solving and grow into a skilled software engineer.</p>
       </div>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b data-count="5" data-dec="0">0</b><span>Projects built</span></div>
+      <div class="stat"><b data-count="4" data-dec="0">0</b><span>Projects built</span></div>
       <div class="stat"><b data-count="4" data-dec="0">0</b><span>Core tools: Python, C, Java, MySQL</span></div>
     </div>
   </div>
@@ -666,24 +690,6 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
             <li><i class="fa-solid fa-check"></i>Fuel Management System</li>
             <li><i class="fa-solid fa-check"></i>Menu-driven console program</li>
             <li><i class="fa-solid fa-check"></i>Functions, loops &amp; input validation</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="door-card reveal">
-        <button class="door" type="button" data-room="java" aria-haspopup="dialog" aria-label="Enter the Java room">
-          <span class="door-frame">
-            <span class="door-room"></span>
-            <span class="door-leaf" style="--door:#c4642e"><span class="plate">Java<br>Programmer</span><span class="handle"></span><span class="keyhole"></span></span>
-            <span class="enter">Click to enter</span>
-          </span>
-        </button>
-        <div class="door-info">
-          <h3>Java</h3>
-          <ul class="checks">
-            <li><i class="fa-solid fa-check"></i>Student Management System</li>
-            <li><i class="fa-solid fa-check"></i>Validated marks &amp; attendance input</li>
-            <li><i class="fa-solid fa-check"></i>Grade and result table</li>
           </ul>
         </div>
       </article>
@@ -744,6 +750,29 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
   </div>
 </section>
 
+<!-- ================= CV VIEWER ================= -->
+<section class="sec" id="cv">
+  <div class="inner cv-grid">
+    <div class="reveal">
+      <p class="eyebrow">Resume</p>
+      <h2 class="h2">My CV, <em>one page.</em></h2>
+      <p class="cv-lead">Take a quick look at my education, projects and skills. Open the full PDF or download a copy.</p>
+      <ul class="cv-facts">
+        <li><i class="fa-solid fa-check"></i>B.Sc. in Software Engineering, CGPA 4.00</li>
+        <li><i class="fa-solid fa-check"></i>Projects: JibonSetu, MediTrack and more</li>
+        <li><i class="fa-solid fa-check"></i>Python, C, Java, MySQL and web development</li>
+      </ul>
+      <div class="cv-actions">
+        <a class="cta" href="Almas-Sayem-CV.pdf" target="_blank" rel="noopener">View full CV <span class="arr"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+        <a class="link-quiet" href="Almas-Sayem-CV.pdf" download="Almas-Sayem-CV.pdf"><i class="fa-solid fa-download" aria-hidden="true" style="margin-right:6px"></i>Download PDF</a>
+      </div>
+    </div>
+    <a class="cv-paper reveal" href="Almas-Sayem-CV.pdf" target="_blank" rel="noopener" aria-label="Open Almas Sayem's CV as PDF">
+      <img src="CV-preview.jpg" alt="Preview of Almas Sayem's one-page CV" width="1075" height="1521" loading="lazy">
+    </a>
+  </div>
+</section>
+
 <!-- ================= MY STORY (education) ================= -->
 <section class="story dark-zone" id="story" aria-label="My story, education timeline">
   <div class="story-sticky">
@@ -787,6 +816,8 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       <p class="eyebrow">Get in touch</p>
       <h2 class="h2">Contact.</h2>
       <p class="contact-lead">Have an idea, a question or just want to say hi? Send a message and I'll get back to you.</p>
+      <!-- CV download -->
+      <a class="cta cv" href="Almas-Sayem-CV.pdf" download="Almas-Sayem-CV.pdf" target="_blank" rel="noopener" style="margin-top:10px">Download CV <span class="arr"><i class="fa-solid fa-download"></i></span></a>
       <div class="social">
         <a class="phone" href="tel:+8801619031184" aria-label="Phone" title="+880 1619-031184"><i class="fa-solid fa-phone"></i></a>
         <a class="email" href="mailto:mdassayem0@gmail.com" aria-label="Email" title="mdassayem0@gmail.com"><i class="fa-solid fa-envelope"></i></a>
@@ -914,40 +945,11 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
   <button class="room-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back to the doors</button>
 </div>
 
-<!-- JAVA -->
-<div class="room dark-zone" id="room-java" data-room="java" role="dialog" aria-modal="true" aria-labelledby="rt-java" hidden>
-  <div class="room-inner">
-    <div class="room-head">
-      <p class="eyebrow">Room 03</p>
-      <h2 id="rt-java">Java</h2>
-      <p>Object-oriented practice with real-world style inputs and results.</p>
-    </div>
-    <article class="proj">
-      <div>
-        <p class="label">Java · Student portal</p>
-        <h3>Student Management System</h3>
-        <p class="kind">Marks · Grades · Results</p>
-        <p class="desc">A student portal that takes a course's attendance, three quizzes, presentation, assignment, mid and final marks. It validates every input, calculates attendance and quiz marks, then gives the total and letter grade in a result table.</p>
-        <div class="tags"><span>Java</span><span>Validation</span><span>Grade calculation</span><span>Result table</span></div>
-      </div>
-      <div class="term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
-<pre><b>STUDENT PORTAL</b>
-&gt; Attendance · Quiz 1-3
-&gt; Presentation · Assignment
-&gt; Mid · Final
-= Total · Letter grade</pre>
-      </div>
-    </article>
-  </div>
-  <button class="room-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back to the doors</button>
-</div>
-
 <!-- C -->
 <div class="room dark-zone" id="room-c" data-room="c" role="dialog" aria-modal="true" aria-labelledby="rt-c" hidden>
   <div class="room-inner">
     <div class="room-head">
-      <p class="eyebrow">Room 04</p>
+      <p class="eyebrow">Room 03</p>
       <h2 id="rt-c">C Programming</h2>
       <p>Arrays, menus, file handling and careful edge cases.</p>
     </div>
@@ -1072,7 +1074,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       navA.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
     });
   }, {rootMargin:'-45% 0px -50% 0px'});
-  ['home','about','projects','skills','story','contact'].forEach(function(id){ var el = document.getElementById(id); if (el) spy.observe(el); });
+  ['home','about','projects','skills','cv','story','contact'].forEach(function(id){ var el = document.getElementById(id); if (el) spy.observe(el); });
 
   /* scroll progress */
   var bar = $('#progress');
