@@ -8,10 +8,10 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ebe6dc">
 <title>Almas Sayem | Portfolio</title>
-<meta name="description" content="Almas Sayem (Md As Sayem), Software Engineering student at Daffodil International University. Python, C, Java, MySQL and web development projects, including JibonSetu, a blood donation platform.">
+<meta name="description" content="Almas Sayem (Md As Sayem), Software Engineering student at Daffodil International University. Python, C, Java, MySQL and web development projects, including JibonSetu, a blood donation platform, and StrangersNoakhali, a real-time anonymous chat site.">
 <link rel="canonical" href="https://sayem411.github.io/">
 <meta property="og:title" content="Almas Sayem | Portfolio">
-<meta property="og:description" content="Software Engineering student at Daffodil International University. Explore JibonSetu and other software projects.">
+<meta property="og:description" content="Software Engineering student at Daffodil International University. Explore JibonSetu, StrangersNoakhali and other software projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sayem411.github.io/">
 
@@ -637,12 +637,13 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
         <p>I am Almas Sayem, a Software Engineering student at Daffodil International University, currently in my 4th semester.</p>
         <p>I work with Python, C, Java and MySQL, and I am learning web development with HTML, CSS and JavaScript. I enjoy Data Structures and Algorithms, and I like turning ideas into small working programs such as a fuel management system, an array data manager and MediTrack, a pharmacy inventory system.</p>
         <p>I am also developing JibonSetu, a blood donation platform designed to connect blood donors with people who need blood. The project uses Firebase Authentication and Cloud Firestore, with features for donor registration, donor search and blood-request management.</p>
+        <p>I also built StrangersNoakhali, a real-time anonymous chat site for people from Noakhali. It runs on Node.js, Express and Socket.IO, and has random and gender matching, an open lobby, replies, reactions, chat themes and three mini games. It is live on Render.</p>
         <p>Beyond coding, I enjoy creative work. I edit videos with CapCut and Canva, edit photos with Adobe Lightroom, PicsArt and Snapseed, and use Microsoft Office for documents and presentations.</p>
         <p>I am always eager to learn new technologies, improve my problem solving and grow into a skilled software engineer.</p>
       </div>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b data-count="4" data-dec="0">0</b><span>Projects built</span></div>
+      <div class="stat"><b data-count="5" data-dec="0">0</b><span>Projects built</span></div>
       <div class="stat"><b data-count="4" data-dec="0">0</b><span>Core tools: Python, C, Java, MySQL</span></div>
     </div>
   </div>
@@ -670,8 +671,9 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
           <h3>Web Development</h3>
           <ul class="checks">
             <li><i class="fa-solid fa-check"></i>JibonSetu blood donation platform</li>
+            <li><i class="fa-solid fa-check"></i>StrangersNoakhali real-time chat</li>
             <li><i class="fa-solid fa-check"></i>HTML, CSS &amp; JavaScript front end</li>
-            <li><i class="fa-solid fa-check"></i>Firebase Auth, Firestore &amp; Hosting</li>
+            <li><i class="fa-solid fa-check"></i>Firebase, Node.js &amp; Socket.IO</li>
           </ul>
         </div>
       </article>
@@ -759,7 +761,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       <p class="cv-lead">Take a quick look at my education, projects and skills. Open the full PDF or download a copy.</p>
       <ul class="cv-facts">
         <li><i class="fa-solid fa-check"></i>B.Sc. in Software Engineering, CGPA 4.00</li>
-        <li><i class="fa-solid fa-check"></i>Projects: JibonSetu, MediTrack and more</li>
+        <li><i class="fa-solid fa-check"></i>Projects: JibonSetu, StrangersNoakhali, MediTrack and more</li>
         <li><i class="fa-solid fa-check"></i>Python, C, Java, MySQL and web development</li>
       </ul>
       <div class="cv-actions">
@@ -868,7 +870,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
     <div class="room-head">
       <p class="eyebrow">Room 01</p>
       <h2 id="rt-web">Web Development</h2>
-      <p>Web apps built with HTML, CSS and JavaScript, backed by Firebase.</p>
+      <p>Web apps built with HTML, CSS and JavaScript, backed by Firebase or a Node.js server.</p>
     </div>
 
     <article class="proj wide" id="jibonsetu">
@@ -912,6 +914,65 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
       <div class="links">
         <a class="pill-link primary" href="https://jibonsetu-411.web.app/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
       </div>
+    </article>
+
+    <article class="proj wide" id="strangers-noakhali">
+      <p class="label">Web application · Real-time chat <span class="status">Live</span></p>
+      <h3><i class="fa-solid fa-comments" aria-hidden="true" style="color:var(--accent);font-size:.8em;margin-right:6px"></i>StrangersNoakhali — Anonymous Chat for Noakhali</h3>
+      <p class="desc">Many people from Noakhali would like to talk to someone from home, but not everyone wants to share their name. StrangersNoakhali is an anonymous one-to-one chat site for people from Noakhali. There is no sign-up: pick your upazila and a nickname, then chat at random, match by gender, join the open lobby, or practise with a bot. I built the real-time server and the mobile-first interface myself, wrote automated tests for it, and host it on Render.</p>
+
+      <h4 class="sc-title">App tour</h4>
+      <div class="showcase">
+        <div class="steps" role="tablist" aria-label="StrangersNoakhali app tour" aria-orientation="vertical">
+          <button class="step" role="tab" id="sst-1" aria-controls="ssp-1" aria-selected="true" type="button"><span class="n">1</span><span class="t">Choose how to chat</span><span class="sd">Pick your upazila and a nickname. No account needed. Then start a random chat, match by gender, join the open lobby, or practise with a bot.</span></button>
+          <button class="step" role="tab" id="sst-2" aria-controls="ssp-2" aria-selected="false" tabindex="-1" type="button"><span class="n">2</span><span class="t">Reply and react</span><span class="sd">Hold a message to react with an emoji or reply to it. The quoted text above a reply comes from the server's own log, so nobody can fake what another person said.</span></button>
+          <button class="step" role="tab" id="sst-3" aria-controls="ssp-3" aria-selected="false" tabindex="-1" type="button"><span class="n">3</span><span class="t">Pick a theme</span><span class="sd">Six themes, saved in your browser: Auto, Classic indigo, River, Paddy field, Sunset and Night. One switch turns the chat wallpaper on or off.</span></button>
+          <button class="step" role="tab" id="sst-4" aria-controls="ssp-4" aria-selected="false" tabindex="-1" type="button"><span class="n">4</span><span class="t">Wallpaper that matches</span><span class="sd">Every theme has its own colours and a light wallpaper pattern, such as waves, leaves, dots or stars. The pattern is kept faint so messages stay easy to read.</span></button>
+          <button class="step" role="tab" id="sst-5" aria-controls="ssp-5" aria-selected="false" tabindex="-1" type="button"><span class="n">5</span><span class="t">Play Would You Rather</span><span class="sd">Tap Games to invite your partner. Nothing starts until they accept. Each person picks one of two options, and the picks are revealed only when both have answered.</span></button>
+          <button class="step" role="tab" id="sst-6" aria-controls="ssp-6" aria-selected="false" tabindex="-1" type="button"><span class="n">6</span><span class="t">Two Truths and a Lie</span><span class="sd">One person writes two true statements and one lie. The server never sends the lie to the guesser, so it cannot be found by looking at the page. Then you swap roles.</span></button>
+          <button class="step" role="tab" id="sst-7" aria-controls="ssp-7" aria-selected="false" tabindex="-1" type="button"><span class="n">7</span><span class="t">Guess My Upazila</span><span class="sd">Chat to find clues, then use up to three guesses to name your partner's upazila. The label is hidden during the game, and both answers are revealed at the end.</span></button>
+        </div>
+        <div class="phone-wrap">
+          <div class="panels">
+            <div class="pframe" role="tabpanel" id="ssp-1" aria-labelledby="sst-1"><img src="sn-1-home.jpg" alt="StrangersNoakhali home screen with upazila, nickname and chat mode options" width="720" height="1440"></div>
+            <div class="pframe" role="tabpanel" id="ssp-2" aria-labelledby="sst-2" hidden><img src="sn-2-reply.jpg" alt="Chat with a quoted reply and emoji reactions" width="720" height="1440" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="ssp-3" aria-labelledby="sst-3" hidden><img src="sn-3-themes.jpg" alt="Chat theme picker with six themes and a wallpaper switch" width="720" height="1440" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="ssp-4" aria-labelledby="sst-4" hidden><img src="sn-4-sunset.jpg" alt="Chat in the Sunset theme with a dotted wallpaper" width="720" height="1440" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="ssp-5" aria-labelledby="sst-5" hidden><img src="sn-5-wyr.jpg" alt="Would You Rather game panel above the chat" width="720" height="1440" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="ssp-6" aria-labelledby="sst-6" hidden><img src="sn-6-ttl.jpg" alt="Two Truths and a Lie guess screen" width="720" height="1440" loading="lazy"></div>
+            <div class="pframe" role="tabpanel" id="ssp-7" aria-labelledby="sst-7" hidden><img src="sn-7-upz.jpg" alt="Guess My Upazila game with upazila buttons" width="720" height="1440" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="sc-title">What is inside</h4>
+      <div class="feat-grid">
+        <div class="feat"><i class="fa-solid fa-shuffle" aria-hidden="true"></i><div><b>Smart matching</b><span>Random or gender-based matching, an open lobby and a practice bot. The matcher avoids pairing you with the same person again right away.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-reply" aria-hidden="true"></i><div><b>Replies and reactions</b><span>Reply with a quoted message and react with six emojis. Quotes are built on the server, not trusted from the browser.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><div><b>Three mini games</b><span>Would You Rather, Two Truths and a Lie, and Guess My Upazila. The server holds the game state and sends each player only what they may see.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-palette" aria-hidden="true"></i><div><b>Personal themes</b><span>Six colour themes with matching wallpapers, kept in the browser with no extra server work.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-flag" aria-hidden="true"></i><div><b>Report and moderation</b><span>Every report is built from the server's own message log, so the evidence cannot be forged. Moderators read reports on a page protected by a secret key.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><div><b>Rate limiting</b><span>Messages, reactions and game actions each have their own limit, so one person cannot flood a chat.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><div><b>Built for phones</b><span>A mobile-first layout checked down to 320 px wide, with light and dark modes.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i><div><b>Automated tests</b><span>A test script starts the server and runs simulated users through matching, chat, games, reports and the lobby. All 25 checks pass.</span></div></div>
+      </div>
+
+      <h4 class="sc-title">Challenges and what I learned</h4>
+      <div class="feat-grid">
+        <div class="feat"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><div><b>Real-time state</b><span>Waiting users and chat pairs live in memory, so I had to handle disconnects, the Next button and gender preferences without leaving anyone stuck in a dead chat.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><div><b>Trust the server</b><span>Reply quotes, reports and the hidden lie in a game are all decided on the server. A browser can send anything, so it never gets to say what is true.</span></div></div>
+        <div class="feat"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><div><b>Know the limits</b><span>It runs as one server, the free host sleeps when idle, and "from Noakhali" is self-declared. I wrote these limits down and know how I would scale it, with a Redis adapter.</span></div></div>
+      </div>
+
+      <div class="tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Socket.IO</span><span>WebSockets</span><span>Automated tests</span><span>Render</span>
+      </div>
+      <div class="links">
+        <a class="pill-link primary" href="https://strangers-noakhali.onrender.com/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+        <!-- Add your repository here if it is public:
+        <a class="pill-link" href="https://github.com/sayem411/REPO-NAME" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a> -->
+      </div>
+      <p class="desc" style="font-size:13.5px;margin-top:10px">The site is on free hosting. If nobody has visited for a while, the first load can take up to a minute. A chat needs two people online, so open it in two tabs to try it alone.</p>
     </article>
   </div>
   <button class="room-back" type="button"><i class="fa-solid fa-arrow-left"></i> Back to the doors</button>
@@ -1163,9 +1224,9 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
     if (openRoom) leaveRoom(); else setMenu(false);
   });
 
-  /* JibonSetu app tour */
-  (function(){
-    var tabs = $$('.step');
+  /* App tours (JibonSetu and StrangersNoakhali) */
+  $$('.showcase').forEach(function(sc){
+    var tabs = $$('.step', sc);
     var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
     function select(i, focus){
       tabs.forEach(function(t, k){
@@ -1187,7 +1248,7 @@ footer{text-align:center;color:var(--ink2);font:500 11px/1 var(--mono);letter-sp
         if (k !== null) { e.preventDefault(); select(k, true); }
       });
     });
-  })();
+  });
 
   /* ---------- my story (scroll-driven) ---------- */
   (function(){
